@@ -1,0 +1,361 @@
+{
+  "preamble": {
+    "title": "fluid7/deva-treasury",
+    "description": "Dev Accelerator (Catalyst Fund 11) treasury: self-serve completion refunds checked against Andamio course state, 2-of-3 admin control.",
+    "version": "0.1.0",
+    "plutusVersion": "v3",
+    "compiler": {
+      "name": "Aiken",
+      "version": "v1.1.24+bacbeb3"
+    },
+    "license": "Apache-2.0"
+  },
+  "validators": [
+    {
+      "title": "treasury.treasury.spend",
+      "datum": {
+        "title": "datum",
+        "schema": {
+          "$ref": "#/definitions/deva~1types~1TreasuryDatum"
+        }
+      },
+      "redeemer": {
+        "title": "action",
+        "schema": {
+          "$ref": "#/definitions/deva~1types~1Action"
+        }
+      },
+      "parameters": [
+        {
+          "title": "nft_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "nft_name",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1AssetName"
+          }
+        },
+        {
+          "title": "course_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "state_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "access_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "global_state_script",
+          "schema": {
+            "$ref": "#/definitions/aiken~1crypto~1ScriptHash"
+          }
+        },
+        {
+          "title": "module_hashes",
+          "schema": {
+            "$ref": "#/definitions/List<ByteArray>"
+          }
+        },
+        {
+          "title": "required",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "refund",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "close_ms",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "admins",
+          "schema": {
+            "$ref": "#/definitions/List<aiken~1crypto~1VerificationKeyHash>"
+          }
+        },
+        {
+          "title": "quorum",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "recovery_key",
+          "schema": {
+            "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+          }
+        },
+        {
+          "title": "recover_after_ms",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        }
+      ],
+      "compiledCode": "59084d0101002222222222222229800aba2aba1aba0aab9faab9eaab9dab9a9bae00f9bae00e9bae00d9bae00c9bae00b9bae00a9bac0099bad0089bad0079bad0069bac0059bad0049bae0039bad002488888888888888888888966002646530013016001980b180b800cdc3a4005301600248889660026004602c6ea800e3300130173754007223233001001003223300300130020029b87480126e1d2000980b1baa004488888cc88c966002600a0091323322598009813000c4cc028dd61812800912cc00400a00d13230023029003375c604e004812a2c8118dd718118009812000980f9baa00c8acc004c0280122b3001301f37540190018b20408acc004c0180122b3001301f37540190018b20408b203a407480e8660024604460466046604660466046604660460032259800800c52f5c1132330233752002660060066466002002604c00644b30010018a5eb8226644b3001980099b8f002005a50a51408d133027375200466008008003133004004001408c6eb8c098004c09c0050241bae302300140852232330010010032259800800c52000899912cc004c01400a266e0120020018800a044375c604a00266004004604c002811a44646600200200644b30010018a508acc004cdc79bae30250010038a518998010011813000a040408d301d375401723022302330233023302330233023302330230014888888c966002602000715980099b894800805e266e2405ccc014c0040608cc014dd6180198131baa0100018a50408d1598009806001c56600264b300130113025375400313371202c6eb4c0a4c098dd5000c52820483028302537546050604a6ea8c01cc094dd5007c4cc010dd6180118129baa00f0168a50408d132332259800980718139baa00b8991919912cc004c048c0acdd5001466002605e60586ea800a46060606200333714911017500006911192cc004c06cc0bcdd5000c5200089bad3033303037540028170c9660026036605e6ea8006298103d87a8000899198008009bab30343031375400444b30010018a6103d87a8000899192cc004cdc8803000c56600266e3c018006260186606c606800497ae08a60103d87a800040c9133004004303800340c86eb8c0c8004c0d4005033205c32330010010042259800800c5300103d87a8000899192cc004cdc8803000c56600266e3c018006260166606a606600497ae08a60103d87a800040c5133004004303700340c46eb8c0c4004c0d00050324cdc5244101670000648888a6002606860626ea8c010c0c4dd5002cc8cc004004dd6181a98191baa01c2259800800c5284566002603d30013756600c60666ea8c018c0ccdd5181b000c0b200a80222946266004004606e00281890344cc020dd6180218189baa01b2301d98009bab300530323754600a60646ea8006057002400c9112cc004c068c0ccdd5000c4c96600266ebcc0e0c0d4dd5181c181a9baa30083035375400266e95200233037375205a97ae0899192cc004c078c0d8dd5000c4c966002603c606e6ea80062646644b3001303f0018998119bab303e001225980080144c966002608400313232598009813981f9baa0018992cc004c09cc100dd5000c4c966002608c0031323302b001225980080145660026061300137566030608a6ea8c060c114dd500cc10a08280b22b30013030323300100137586092608c6ea80c0896600200314800226644b30013375e609860926ea8c130c124dd5180e18249baa002304c304937540311337009001000c40050471825000998010011825800a0908acc00404e2b30013371e6eb8c120c114dd500700fc56600264b3001302c30453754003133225980099b8f372800200514a313371e6e50cdc5000821001208c375c6092608c6ea8004dca1bb3374e03f14a08220c8cc004004dd5980c98231baa00f2259800800c5300103d87a80008992cc004cdc78219bae304700189810198251824000a5eb8226600600660980048230c128005048456600266e240eccc094c0840788cc0940f40062b300198009981200d00fd28528a0868acc004c9660026062608a6ea8006266e24dd6982498231baa00103a8a5041106090608a6ea8c060c114dd5181398229baa02f8acc004cdd79ba7003374e6608e6ea407c06a2b3001323370e60026eacc064c118dd500419b81300137566032608c6ea8c064c118dd500d01d94c00400691100a44100405d1323375e6e98c004dd5980c98231baa008374c60026eacc064c118dd5180c98231baa01a232330010010022259800800c52f5bded8c113298009bae30480019bab304900198268012444b3001337229101000038acc004cdc7a441000038800c401504a44cc138cdd81ba9003374c0046600c00c00282506096002824a2941043452820868a50410d14a0821a2941043452820868a50410d14a0821a294104345282086899180118250019bae304800241186eb0c1140062c8218c104dd5000c5903f182198201baa0018b207c300a303f375400260820031640fc64660020026eb0c024c0f8dd5014112cc004006297ae0899912cc004cdd7982218209baa00201089982180119802002000c4cc01001000503f18210009821800a0808991991180218220029bae303d001375c607c002608000481f22c81e0dd7181e000981e800981c1baa0018b206c303a303737540031640d46002606c6ea8c024c0d8dd50011181c981d181d000c59033181b981a1baa0018b206422c8150cc004dd6181698151baa01423375e605c60566ea800403cdd6181698151baa302d302a375401a44646600200200644b30010018a6103d87a80008992cc004c0100062600c6606000297ae089980180198190012058303000140b86e9520008b204c375c60520026eb0c0a4c0a8004c094dd50092046408c600a00a301f005301f30200054590150c058004c044dd500b452689b2b201e1",
+      "hash": "43b26a7cda6becf7b1ab48dc56f8d8eb1a280f631bfc2380176eaf48"
+    },
+    {
+      "title": "treasury.treasury.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "parameters": [
+        {
+          "title": "nft_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "nft_name",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1AssetName"
+          }
+        },
+        {
+          "title": "course_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "state_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "access_policy",
+          "schema": {
+            "$ref": "#/definitions/cardano~1assets~1PolicyId"
+          }
+        },
+        {
+          "title": "global_state_script",
+          "schema": {
+            "$ref": "#/definitions/aiken~1crypto~1ScriptHash"
+          }
+        },
+        {
+          "title": "module_hashes",
+          "schema": {
+            "$ref": "#/definitions/List<ByteArray>"
+          }
+        },
+        {
+          "title": "required",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "refund",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "close_ms",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "admins",
+          "schema": {
+            "$ref": "#/definitions/List<aiken~1crypto~1VerificationKeyHash>"
+          }
+        },
+        {
+          "title": "quorum",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        },
+        {
+          "title": "recovery_key",
+          "schema": {
+            "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+          }
+        },
+        {
+          "title": "recover_after_ms",
+          "schema": {
+            "$ref": "#/definitions/Int"
+          }
+        }
+      ],
+      "compiledCode": "59084d0101002222222222222229800aba2aba1aba0aab9faab9eaab9dab9a9bae00f9bae00e9bae00d9bae00c9bae00b9bae00a9bac0099bad0089bad0079bad0069bac0059bad0049bae0039bad002488888888888888888888966002646530013016001980b180b800cdc3a4005301600248889660026004602c6ea800e3300130173754007223233001001003223300300130020029b87480126e1d2000980b1baa004488888cc88c966002600a0091323322598009813000c4cc028dd61812800912cc00400a00d13230023029003375c604e004812a2c8118dd718118009812000980f9baa00c8acc004c0280122b3001301f37540190018b20408acc004c0180122b3001301f37540190018b20408b203a407480e8660024604460466046604660466046604660460032259800800c52f5c1132330233752002660060066466002002604c00644b30010018a5eb8226644b3001980099b8f002005a50a51408d133027375200466008008003133004004001408c6eb8c098004c09c0050241bae302300140852232330010010032259800800c52000899912cc004c01400a266e0120020018800a044375c604a00266004004604c002811a44646600200200644b30010018a508acc004cdc79bae30250010038a518998010011813000a040408d301d375401723022302330233023302330233023302330230014888888c966002602000715980099b894800805e266e2405ccc014c0040608cc014dd6180198131baa0100018a50408d1598009806001c56600264b300130113025375400313371202c6eb4c0a4c098dd5000c52820483028302537546050604a6ea8c01cc094dd5007c4cc010dd6180118129baa00f0168a50408d132332259800980718139baa00b8991919912cc004c048c0acdd5001466002605e60586ea800a46060606200333714911017500006911192cc004c06cc0bcdd5000c5200089bad3033303037540028170c9660026036605e6ea8006298103d87a8000899198008009bab30343031375400444b30010018a6103d87a8000899192cc004cdc8803000c56600266e3c018006260186606c606800497ae08a60103d87a800040c9133004004303800340c86eb8c0c8004c0d4005033205c32330010010042259800800c5300103d87a8000899192cc004cdc8803000c56600266e3c018006260166606a606600497ae08a60103d87a800040c5133004004303700340c46eb8c0c4004c0d00050324cdc5244101670000648888a6002606860626ea8c010c0c4dd5002cc8cc004004dd6181a98191baa01c2259800800c5284566002603d30013756600c60666ea8c018c0ccdd5181b000c0b200a80222946266004004606e00281890344cc020dd6180218189baa01b2301d98009bab300530323754600a60646ea8006057002400c9112cc004c068c0ccdd5000c4c96600266ebcc0e0c0d4dd5181c181a9baa30083035375400266e95200233037375205a97ae0899192cc004c078c0d8dd5000c4c966002603c606e6ea80062646644b3001303f0018998119bab303e001225980080144c966002608400313232598009813981f9baa0018992cc004c09cc100dd5000c4c966002608c0031323302b001225980080145660026061300137566030608a6ea8c060c114dd500cc10a08280b22b30013030323300100137586092608c6ea80c0896600200314800226644b30013375e609860926ea8c130c124dd5180e18249baa002304c304937540311337009001000c40050471825000998010011825800a0908acc00404e2b30013371e6eb8c120c114dd500700fc56600264b3001302c30453754003133225980099b8f372800200514a313371e6e50cdc5000821001208c375c6092608c6ea8004dca1bb3374e03f14a08220c8cc004004dd5980c98231baa00f2259800800c5300103d87a80008992cc004cdc78219bae304700189810198251824000a5eb8226600600660980048230c128005048456600266e240eccc094c0840788cc0940f40062b300198009981200d00fd28528a0868acc004c9660026062608a6ea8006266e24dd6982498231baa00103a8a5041106090608a6ea8c060c114dd5181398229baa02f8acc004cdd79ba7003374e6608e6ea407c06a2b3001323370e60026eacc064c118dd500419b81300137566032608c6ea8c064c118dd500d01d94c00400691100a44100405d1323375e6e98c004dd5980c98231baa008374c60026eacc064c118dd5180c98231baa01a232330010010022259800800c52f5bded8c113298009bae30480019bab304900198268012444b3001337229101000038acc004cdc7a441000038800c401504a44cc138cdd81ba9003374c0046600c00c00282506096002824a2941043452820868a50410d14a0821a2941043452820868a50410d14a0821a294104345282086899180118250019bae304800241186eb0c1140062c8218c104dd5000c5903f182198201baa0018b207c300a303f375400260820031640fc64660020026eb0c024c0f8dd5014112cc004006297ae0899912cc004cdd7982218209baa00201089982180119802002000c4cc01001000503f18210009821800a0808991991180218220029bae303d001375c607c002608000481f22c81e0dd7181e000981e800981c1baa0018b206c303a303737540031640d46002606c6ea8c024c0d8dd50011181c981d181d000c59033181b981a1baa0018b206422c8150cc004dd6181698151baa01423375e605c60566ea800403cdd6181698151baa302d302a375401a44646600200200644b30010018a6103d87a80008992cc004c0100062600c6606000297ae089980180198190012058303000140b86e9520008b204c375c60520026eb0c0a4c0a8004c094dd50092046408c600a00a301f005301f30200054590150c058004c044dd500b452689b2b201e1",
+      "hash": "43b26a7cda6becf7b1ab48dc56f8d8eb1a280f631bfc2380176eaf48"
+    },
+    {
+      "title": "treasury_nft.treasury_nft.mint",
+      "redeemer": {
+        "title": "_redeemer",
+        "schema": {
+          "$ref": "#/definitions/Data"
+        }
+      },
+      "parameters": [
+        {
+          "title": "seed",
+          "schema": {
+            "$ref": "#/definitions/cardano~1transaction~1OutputReference"
+          }
+        }
+      ],
+      "compiledCode": "590134010100229800aba2aba1aba0aab9faab9eaab9dab9a488888896600264653001300800198041804800cc0200092225980099b8748000c01cdd500144c8c966002601c0031325980099b8748008006264660020026eb0c03cc030dd5002912cc00400629422b30013375e6020601a6ea8c04000404e29462660040046022002805900e44cdc3a40020028048dd698051806800c5900b192cc004cdc3a400460126ea8006297adef6c6089bab300d300a37540028040c8cc004004dd59806980718071807180718051baa0032259800800c5300103d87a8000899192cc004cdc8802800c56600266e3c014006266e9520003300f300d0024bd7045300103d87a8000402d1330040043011003402c6eb8c02c004c03800500c1bae300b30083754005164018300800130033754011149a26cac80081",
+      "hash": "1a1948710f78a070f18b07e3d1fcc917b09a11cdfb0b008143053eef"
+    },
+    {
+      "title": "treasury_nft.treasury_nft.else",
+      "redeemer": {
+        "schema": {}
+      },
+      "parameters": [
+        {
+          "title": "seed",
+          "schema": {
+            "$ref": "#/definitions/cardano~1transaction~1OutputReference"
+          }
+        }
+      ],
+      "compiledCode": "590134010100229800aba2aba1aba0aab9faab9eaab9dab9a488888896600264653001300800198041804800cc0200092225980099b8748000c01cdd500144c8c966002601c0031325980099b8748008006264660020026eb0c03cc030dd5002912cc00400629422b30013375e6020601a6ea8c04000404e29462660040046022002805900e44cdc3a40020028048dd698051806800c5900b192cc004cdc3a400460126ea8006297adef6c6089bab300d300a37540028040c8cc004004dd59806980718071807180718051baa0032259800800c5300103d87a8000899192cc004cdc8802800c56600266e3c014006266e9520003300f300d0024bd7045300103d87a8000402d1330040043011003402c6eb8c02c004c03800500c1bae300b30083754005164018300800130033754011149a26cac80081",
+      "hash": "1a1948710f78a070f18b07e3d1fcc917b09a11cdfb0b008143053eef"
+    }
+  ],
+  "definitions": {
+    "ByteArray": {
+      "title": "ByteArray",
+      "dataType": "bytes"
+    },
+    "Data": {
+      "title": "Data",
+      "description": "Any Plutus data."
+    },
+    "Int": {
+      "dataType": "integer"
+    },
+    "List<ByteArray>": {
+      "dataType": "list",
+      "items": {
+        "$ref": "#/definitions/ByteArray"
+      }
+    },
+    "List<aiken/crypto/VerificationKeyHash>": {
+      "dataType": "list",
+      "items": {
+        "$ref": "#/definitions/aiken~1crypto~1VerificationKeyHash"
+      }
+    },
+    "aiken/crypto/ScriptHash": {
+      "title": "ScriptHash",
+      "dataType": "bytes"
+    },
+    "aiken/crypto/VerificationKeyHash": {
+      "title": "VerificationKeyHash",
+      "dataType": "bytes"
+    },
+    "cardano/assets/AssetName": {
+      "title": "AssetName",
+      "dataType": "bytes"
+    },
+    "cardano/assets/PolicyId": {
+      "title": "PolicyId",
+      "dataType": "bytes"
+    },
+    "cardano/transaction/OutputReference": {
+      "title": "OutputReference",
+      "description": "An `OutputReference` is a unique reference to an output on-chain. The `output_index`\n corresponds to the position in the output list of the transaction (identified by its id)\n that produced that output",
+      "anyOf": [
+        {
+          "title": "OutputReference",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "transaction_id",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "output_index",
+              "$ref": "#/definitions/Int"
+            }
+          ]
+        }
+      ]
+    },
+    "deva/types/Action": {
+      "title": "Action",
+      "anyOf": [
+        {
+          "title": "Claim",
+          "description": "A learner claims their completion refund. `alias` is their Andamio alias;\n `credentials` is the list of module credential hashes they have claimed on\n this course, exactly as Andamio committed it to their global state.",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "alias",
+              "$ref": "#/definitions/ByteArray"
+            },
+            {
+              "title": "credentials",
+              "$ref": "#/definitions/List<ByteArray>"
+            }
+          ]
+        },
+        {
+          "title": "Admin",
+          "description": "Admin quorum: top-up, withdrawal, migration, manual refunds.",
+          "dataType": "constructor",
+          "index": 1,
+          "fields": []
+        },
+        {
+          "title": "Recover",
+          "description": "After the recovery date, the single recovery key may spend: a backstop if two\n admin keys are lost. Refunds have closed by then.",
+          "dataType": "constructor",
+          "index": 2,
+          "fields": []
+        }
+      ]
+    },
+    "deva/types/TreasuryDatum": {
+      "title": "TreasuryDatum",
+      "description": "Datum held by the single treasury UTxO: the Andamio aliases already refunded.",
+      "anyOf": [
+        {
+          "title": "TreasuryDatum",
+          "dataType": "constructor",
+          "index": 0,
+          "fields": [
+            {
+              "title": "claimed",
+              "$ref": "#/definitions/List<ByteArray>"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

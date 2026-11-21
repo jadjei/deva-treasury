@@ -1,0 +1,24 @@
+{
+  "name": "deva-treasury-offchain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test --test-reporter=spec \"test/*.test.ts\"",
+    "build:claim": "vite build claim",
+    "deploy": "node src/deploy.ts",
+    "build:site": "vite build -c claim/vite.site.config.ts"
+  },
+  "dependencies": {
+    "@meshsdk/core": "1.9.1",
+    "@meshsdk/core-csl": "1.9.1",
+    "@noble/hashes": "1.8.0",
+    "buffer": "6.0.3"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@types/node": "24.0.10",
+    "vite": "6.4.6",
+    "vite-plugin-wasm": "3.6.0",
+    "vite-plugin-node-polyfills": "0.28.0"
+  }
+}

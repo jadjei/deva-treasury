@@ -1,0 +1,16 @@
+name = "fluid7/deva-treasury"
+version = "0.1.0"
+compiler = "v1.1.24"
+plutus = "v3"
+license = "Apache-2.0"
+description = "Dev Accelerator (Catalyst Fund 11) treasury: self-serve completion refunds checked against Andamio course state, 2-of-3 admin control."
+
+[repository]
+user = "fluid7"
+project = "deva-treasury"
+platform = "github"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v2.2.0"
+source = "github"

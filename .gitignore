@@ -1,0 +1,5 @@
+build/
+plutus.json.bak
+*.skey
+*.vkey
+artifacts/

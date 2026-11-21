@@ -1,0 +1,22 @@
+DEVA Treasury
+Copyright 2026 Fluid7 Ltd.
+
+Developed for the Developer Accelerator Academy (Edify Systems Limited,
+trading as Edify Colabs), with funding from Project Catalyst, Fund 11,
+project 1100048.
+
+Licensed under the Apache License 2.0 (see LICENSE): the validators, the
+tests, the off-chain deploy and claim code, and the documentation.
+
+THIRD-PARTY MATERIAL
+====================
+
+The contract reads Andamio's on-chain global state. The Andamio protocol and
+its scripts are not covered by this licence and remain subject to Andamio's
+own terms. Dependencies retain their own licences.
+
+TRADE MARKS
+===========
+
+No licence here grants any right to use the Fluid7, Edify or Developer
+Accelerator Academy names or logos.
