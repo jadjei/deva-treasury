@@ -34,6 +34,7 @@ const { positionals, values } = parseArgs({
     seed: { type: "string" },
     pot: { type: "string" },
     deployment: { type: "string" },
+    out: { type: "string" },
   },
 });
 
@@ -89,7 +90,8 @@ async function build() {
   );
 
   mkdirSync("out", { recursive: true });
-  const stem = `out/${c.network}-deploy`;
+  // --out keeps a second treasury on the same network from overwriting the first record.
+  const stem = values.out ?? `out/${c.network}-deploy`;
   const record = {
     network: c.network,
     params: { ...p, refund: p.refund.toString(), closeMs: p.closeMs.toString(), recoverAfterMs: p.recoverAfterMs.toString() },
@@ -101,7 +103,7 @@ async function build() {
     deployTxHash: resolveTxHash(tx),
   };
   writeFileSync(`${stem}.json`, JSON.stringify(record, null, 2));
-  writeFileSync(`${stem}.tx.json`, JSON.stringify({ type: "Tx ConwayEra", description: "DEVA treasury deploy (unsigned)", cborHex: tx }, null, 2));
+  writeFileSync(`${stem}.tx.json`, JSON.stringify({ type: "Tx ConwayEra", description: "Treasury deploy (unsigned)", cborHex: tx }, null, 2));
   console.log(JSON.stringify({ ...record, params: undefined }, null, 2));
   console.log(`\nUnsigned transaction: ${stem}.tx.json`);
   console.log("Sign it in the admin wallet (or cardano-cli on the airgap), submit, then run verify.");
@@ -129,6 +131,6 @@ const cmd = positionals[0];
 if (cmd === "build") await build();
 else if (cmd === "verify") await verify();
 else {
-  console.error("usage: node src/deploy.ts build --config <file> --address <addr> --pot <ADA> [--seed txhash#ix]\n       node src/deploy.ts verify --deployment out/<network>-deploy.json");
+  console.error("usage: node src/deploy.ts build --config <file> --address <addr> --pot <ADA> [--seed txhash#ix] [--out out/<stem>]\n       node src/deploy.ts verify --deployment out/<network>-deploy.json");
   process.exit(2);
 }
