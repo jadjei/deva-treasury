@@ -3,7 +3,7 @@
 // by `node src/deploy.ts build`.
 
 import { BrowserWallet, OfflineFetcher, type UTxO } from "@meshsdk/core";
-import { countProgrammeModules, matchesCommitment, neverClaimed, DEVA_MODULES, type TreasuryParams } from "../src/contract.ts";
+import { countProgrammeModules, matchesCommitment, neverClaimed, type TreasuryParams } from "../src/contract.ts";
 import { ChainBusyError, OgmiosEvaluator, claimedCredentials, costModels, globalState, treasuryUtxo, useKoiosProxy, withCostModels } from "../src/chain.ts";
 
 // The host page configures the script through data attributes on #claim-root:
@@ -14,7 +14,8 @@ const DEPLOYMENT_URL = root?.dataset.deployment ?? "deployment.json";
 useKoiosProxy(root?.dataset.koios ?? "koios");
 import { buildClaim } from "../src/tx.ts";
 
-const MODULE_NAMES = ["000", "100", "200", "300", "400", "500", "600", "700", "800"];
+// Modules are numbered 000, 100, 200... in the order of params.moduleHashes.
+const moduleName = (hashes: string[], h: string) => (hashes.indexOf(h) < 0 ? "?" : `${hashes.indexOf(h)}00`);
 const $ = (id: string) => document.getElementById(id)!;
 // Every value from the chain, the wallet or an error is escaped before it reaches innerHTML.
 const esc = (s: unknown) =>
@@ -154,7 +155,7 @@ async function connect(id: string, p: TreasuryParams, d: any) {
       continue;
     }
     const n = countProgrammeModules(credentials, p.moduleHashes);
-    const names = credentials.map((c) => MODULE_NAMES[DEVA_MODULES.indexOf(c)] ?? "?").join(", ");
+    const names = credentials.map((c) => moduleName(p.moduleHashes, c)).join(", ");
     if (n < p.required) {
       reasons.push(`<b>${esc(alias)}</b> has claimed ${n} credential${n === 1 ? "" : "s"} (${esc(names)}). You need ${p.required} to claim the refund.`);
       continue;

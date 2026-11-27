@@ -1,0 +1,31 @@
+{
+  "network": "mainnet",
+  "andamio": {
+    "coursePolicy": "e60f29abf7a3f348bf4f51a078dae6f53cd3bc065d74632d3f67d785",
+    "statePolicy": "ee687c2761b1f051b368eccddeaa624866dbd4ee06e5666ab8f900b9",
+    "accessPolicy": "ff5d0640b5a2717646d3f3151d100d57d194fdfa88cacf03f9edc568",
+    "globalStateScript": "950517fd5e55d0a377fb598916dfb979db56a2ddda3d59bd205fb578"
+  },
+  "moduleHashes": [
+    "f676c37c88dfd4f5be3463ba9c1e9de9acff3922841420fb47cfef0b98ae1f31",
+    "df12e7317cd2051d0c0a5cb0b6441c90d4c5c8a7a50a30f1d8621449a7f9845f",
+    "68065a933f4aa58fb27f83c207ecb2072460a74463aaabe616cb2c3c927fb26b",
+    "50201d6123dbbede582721d8fcb3492ab1d8d7df655978e0a2e46db22f7b07f6",
+    "963c1549a29377ecbe763d088dfa221470e66b76249e248ecf6673c0bd9331b4",
+    "ce6ca6f1b76c4ca98089108581cb589045f3818c874d90de1bad947b1bab96a0",
+    "5d0fe6c20e962b1b199d0057b02274b7aa2d0bf365e29111baf345ce95dd0af3",
+    "4dceca49ea24540d1d54d4f6cacc0969c28bbadbeb07174922ba8f25e61ea33f"
+  ],
+  "required": 8,
+  "refundLovelace": 20000000,
+  "closeMs": 1806537599000,
+  "nftName": "73706f7472656173757279",
+  "admins": [
+    "7ec1ffc3730a40cce26ee24cda8aa6df1777fcc109036917b44533d6",
+    "ba3aa0d3e80ddb647aa386eb1407a9ccf1545ca0fe2c6e0ee903a26e",
+    "cca80d33d78d4502bb38b093f2871907c4e9fa87d48f55061d1ca767"
+  ],
+  "quorum": 2,
+  "recoveryKey": "4aff2571f11c8feec785d00e9ba31263e92f929ca2a644f9b97ba448",
+  "recoverAfterMs": 1814313600000
+}
