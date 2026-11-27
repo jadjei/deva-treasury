@@ -21,8 +21,12 @@
   "refundLovelace": 20000000,
   "closeMs": 1806537599000,
   "nftName": "646576617472656173757279",
-  "admins": [],
+  "admins": [
+    "7ec1ffc3730a40cce26ee24cda8aa6df1777fcc109036917b44533d6",
+    "ba3aa0d3e80ddb647aa386eb1407a9ccf1545ca0fe2c6e0ee903a26e",
+    "cca80d33d78d4502bb38b093f2871907c4e9fa87d48f55061d1ca767"
+  ],
   "quorum": 2,
-  "recoveryKey": "",
+  "recoveryKey": "4aff2571f11c8feec785d00e9ba31263e92f929ca2a644f9b97ba448",
   "recoverAfterMs": 1814313600000
 }
