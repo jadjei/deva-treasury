@@ -37,8 +37,8 @@ The proof uses the learner's claimed credentials, as committed by Andamio when e
 | `required` | 4 |
 | `refund` | `20000000` (20 ADA, every learner; covers the access token and all nine modules' on-chain fees) |
 | `close_ms` | `1806537599000` (31 Mar 2027 23:59:59 UTC) |
-| `admins`, `quorum` | 3 keys (Jonathan, Harry, Andre), 2 required |
-| `recovery_key` | Jonathan's cold key: TBD |
+| `admins`, `quorum` | 3 keys, 2 required: `7ec1ffc3730a40cce26ee24cda8aa6df1777fcc109036917b44533d6` (Andre), `ba3aa0d3e80ddb647aa386eb1407a9ccf1545ca0fe2c6e0ee903a26e` (Harry), `cca80d33d78d4502bb38b093f2871907c4e9fa87d48f55061d1ca767` (Jonathan) |
+| `recovery_key` | `4aff2571f11c8feec785d00e9ba31263e92f929ca2a644f9b97ba448` (Jonathan's offline cold key) |
 | `recover_after_ms` | `1814313600000` (30 Jun 2027 00:00 UTC) |
 
 
@@ -51,7 +51,20 @@ aiken build
 
 ## Status
 
-Compiles under Aiken v1.1.24 (stdlib v2.2.0). 38 tests pass (`aiken check`). They include the credential proof checked against real mainnet global-state values, a valid claim with the state token burned and with it minted, each claim guard broken in turn, the admin quorum, the recovery date and key, and the execution budget at 300 prior claims. Attack suite: 24/24 (`offchain/test/pentest-preprod.mts --fabricated`). Self-reviewed against the Cardano Foundation checklist: [docs/security-review.md](docs/security-review.md). The final version ran end to end on preprod on 20 Nov 2026: deploy `527dd48f`, claim `35eb31fe` (42 to 22 tADA, alias recorded, second claim refused), recovery by the recovery key after the date `56f501db` (pot swept, thread NFT burned). Not yet on mainnet or independently reviewed.
+Compiles under Aiken v1.1.24 (stdlib v2.2.0). 38 tests pass (`aiken check`). They include the credential proof checked against real mainnet global-state values, a valid claim with the state token burned and with it minted, each claim guard broken in turn, the admin quorum, the recovery date and key, and the execution budget at 300 prior claims. Attack suite: 24/24 (`offchain/test/pentest-preprod.mts --fabricated`). Self-reviewed against the Cardano Foundation checklist: [docs/security-review.md](docs/security-review.md). The final version ran end to end on preprod on 20 Nov 2026: deploy `527dd48f`, claim `35eb31fe` (42 to 22 tADA, alias recorded, second claim refused), recovery by the recovery key after the date `56f501db` (pot swept, thread NFT burned).
+
+## Mainnet deployment
+
+Deployed 27 Nov 2026 in [tx 43147c0a](https://adastat.net/transactions/43147c0ae1b606b26ffa087363c27fa79ad317ab9889a8dec2a972709c009744) with 240 ADA (12 refunds).
+
+| Item | Value |
+|---|---|
+| Treasury address | [`addr1wy4ws2gkjsckaq5vzlylnqrt4hm2mqy3ppepx4cv3saynesuntm26`](https://adastat.net/addresses/addr1wy4ws2gkjsckaq5vzlylnqrt4hm2mqy3ppepx4cv3saynesuntm26) |
+| Treasury script hash | `2ae8291694316e828c17c9f9806badf6ad8091087213570c8c3a49e6` |
+| Thread token policy | `15c9c75d8aa8c2789734bae389a863a444287c200313fe367d984ad5`, asset name `devatreasury` |
+| Claim page | [edifysystemsgroup.com/refund](https://edifysystemsgroup.com/refund) |
+
+The deployment check (`offchain/src/deploy.ts verify`) passed 7 of 7: script hash and token policy recomputed from this source and `config/mainnet.json`, a single thread token at the treasury address, an empty claimed list and 240 ADA held. An informal code review by Andamio is pending; the contract has not been audited.
 
 ## Licence
 
